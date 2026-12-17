@@ -14,6 +14,8 @@ COPY LICENSE /licenses/insights_engine_LICENSE
 RUN echo -e "defaults:\n  allow_remote_resource_access: False\n">/etc/insights.yaml
 # Install insights-engine
 COPY . .
+# install the pinned, hash-verified dependency set first, then the package
+RUN python3 -m pip install --no-cache-dir -r requirements.txt
 RUN python3 -m pip install --no-cache-dir .
 
 RUN useradd -ms /bin/bash i_engine
